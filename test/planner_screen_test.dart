@@ -126,5 +126,15 @@ void main() {
     expect(reloaded.lists.single.tasks.last.priority, TaskPriority.high);
     expect(reloaded.habits.single.streak(date), 2);
     expect(values.records['dayby.planner.v1'], v1);
+    values.failWrites = true;
+    expect(await planner.deleteList(1), isFalse);
+    expect(await planner.deleteHabit(1), isFalse);
+    expect(planner.habits, hasLength(1));
+    expect(planner.lists, hasLength(1));
+    values.failWrites = false;
+    await Future.wait([planner.deleteList(1), planner.deleteHabit(1)]);
+    final cleared = await repository.load();
+    expect(cleared.lists, isEmpty);
+    expect(cleared.habits, isEmpty);
   });
 }

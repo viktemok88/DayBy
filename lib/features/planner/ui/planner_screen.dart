@@ -31,26 +31,12 @@ class PlannerScreen extends StatelessWidget {
     PlannerTask task,
   ) async {
     final strings = context.l10n;
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(strings.deleteTask),
-        content: Text(strings.deleteTaskPrompt(task.title)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(strings.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(strings.delete),
-          ),
-        ],
-      ),
+    await confirmRemoval(
+      context,
+      strings.deleteTask,
+      strings.deleteTaskPrompt(task.title),
+      () => planner.deleteTask(listId, task.id),
     );
-    if (confirm != true) return;
-    final saved = await planner.deleteTask(listId, task.id);
-    if (!saved && context.mounted) showFailure(context);
   }
 
   @override
@@ -98,6 +84,16 @@ class PlannerScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
+                          IconButton(
+                            tooltip: strings.deleteList,
+                            onPressed: () => confirmRemoval(
+                              context,
+                              strings.deleteList,
+                              strings.deleteListPrompt(list.title),
+                              () => planner.deleteList(list.id),
+                            ),
+                            icon: const Icon(Icons.delete_outline),
+                          ),
                           Text(
                             strings.ratio(
                               list.tasks.where((task) => task.completed).length,
@@ -226,28 +222,20 @@ class PlannerTaskTile extends StatelessWidget {
                     ),
                   ),
           ),
-          if (onEdit != null && onDelete != null)
-            PopupMenuButton<_TaskAction>(
+          if (onEdit != null)
+            IconButton(
               tooltip: strings.editTask,
-              onSelected: (action) => switch (action) {
-                _TaskAction.edit => onEdit!(),
-                _TaskAction.delete => onDelete!(),
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: _TaskAction.edit,
-                  child: Text(strings.edit),
-                ),
-                PopupMenuItem(
-                  value: _TaskAction.delete,
-                  child: Text(strings.delete),
-                ),
-              ],
+              onPressed: onEdit,
+              icon: const Icon(Icons.edit_outlined),
+            ),
+          if (onDelete != null)
+            IconButton(
+              tooltip: strings.deleteTask,
+              onPressed: onDelete,
+              icon: const Icon(Icons.delete_outline),
             ),
         ],
       ),
     );
   }
 }
-
-enum _TaskAction { edit, delete }

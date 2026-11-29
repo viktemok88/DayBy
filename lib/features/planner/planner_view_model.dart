@@ -111,6 +111,16 @@ class PlannerViewModel extends ChangeNotifier {
   Future<bool> deleteTask(int listId, int taskId) =>
       _updateTasks(listId, (tasks) => tasks.where((task) => task.id != taskId));
 
+  Future<bool> deleteList(int id) => _save(
+    (current) =>
+        current.withLists(current.lists.where((item) => item.id != id)),
+  );
+
+  Future<bool> deleteHabit(int id) => _save(
+    (current) =>
+        current.withHabits(current.habits.where((item) => item.id != id)),
+  );
+
   Future<bool> addHabit(String input) => _save((current) {
     final title = input.trim();
     if (title.isEmpty) return null;

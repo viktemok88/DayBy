@@ -125,7 +125,7 @@ class _DayByShellState extends State<DayByShell> {
       _Destination.settings => SettingsScreen(
         settings: widget.settings,
         reminders: widget.reminders,
-        onSignOut: widget.auth.user == null
+        onSignOut: !widget.auth.signedIn
             ? null
             : () async {
                 try {

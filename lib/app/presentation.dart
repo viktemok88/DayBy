@@ -150,3 +150,32 @@ void showFailure(BuildContext context, [String? message]) {
     context,
   ).showSnackBar(SnackBar(content: Text(message ?? context.l10n.saveFailed)));
 }
+
+Future<void> confirmRemoval(
+  BuildContext context,
+  String title,
+  String message,
+  Future<bool> Function() remove,
+) async {
+  final strings = context.l10n;
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      title: Text(title),
+      content: Text(message),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialog, false),
+          child: Text(strings.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(dialog, true),
+          child: Text(strings.delete),
+        ),
+      ],
+    ),
+  );
+  if (confirmed == true && !await remove() && context.mounted) {
+    showFailure(context);
+  }
+}

@@ -4,6 +4,7 @@ import '../../app/presentation.dart';
 import '../planner/ui/title_dialog.dart';
 import 'auth_screen.dart';
 import 'auth_service.dart';
+import 'mastodon_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
@@ -19,7 +20,8 @@ class ProfileScreen extends StatelessWidget {
     final strings = context.l10n;
     final theme = Theme.of(context);
     final user = auth.user;
-    final name = user?.displayName;
+    final social = auth.socialProfile;
+    final name = user?.displayName ?? social?.name;
     final title = name != null && name.isNotEmpty
         ? name
         : user?.email ?? user?.phoneNumber ?? strings.guest;
@@ -69,6 +71,7 @@ class ProfileScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(title, style: theme.textTheme.titleLarge),
+                        if (social != null) Text(social.handle),
                         if (user != null)
                           Text(
                             user.email ?? strings.noEmail,
@@ -86,14 +89,33 @@ class ProfileScreen extends StatelessWidget {
                 strings.localData,
                 style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
               ),
-              if (auth.state != AuthState.ready) ...[
-                const SizedBox(height: 10),
-                Text(
-                  auth.state == AuthState.connecting
-                      ? strings.firebaseLoading
-                      : strings.firebaseUnavailable,
+              if (!auth.signedIn && auth.state != AuthState.connecting) ...[
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          MastodonScreen(auth: auth, register: true),
+                    ),
+                  ),
+                  child: Text(strings.mastodonRegister),
                 ),
-              ] else if (user == null) ...[
+                OutlinedButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          MastodonScreen(auth: auth, register: false),
+                    ),
+                  ),
+                  child: Text(strings.mastodonLogin),
+                ),
+              ],
+              if (auth.state == AuthState.connecting) ...[
+                const SizedBox(height: 10),
+                Text(strings.firebaseLoading),
+              ] else if (auth.state == AuthState.ready && !auth.signedIn) ...[
                 const SizedBox(height: 15),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -107,7 +129,7 @@ class ProfileScreen extends StatelessWidget {
                     label: Text(strings.login),
                   ),
                 ),
-              ] else ...[
+              ] else if (user != null) ...[
                 if (providers != null && providers.isNotEmpty) ...[
                   const SizedBox(height: 15),
                   Text(

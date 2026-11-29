@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import 'mastodon_auth.dart';
+
 enum AuthState { connecting, local, ready }
 
 class PhoneChallenge {
@@ -38,6 +40,17 @@ class AuthService extends ChangeNotifier {
   User? _user;
   bool _disposed = false;
   Future<void>? _googleInitialization;
+  final mastodon = MastodonAuth();
+  MastodonProfile? socialProfile;
+  bool get signedIn => user != null || socialProfile != null;
+
+  Future<void> completeSocialLogin(
+    MastodonChallenge challenge,
+    String code,
+  ) async {
+    socialProfile = await mastodon.complete(challenge, code);
+    if (!_disposed) notifyListeners();
+  }
 
   AuthState get state => _state;
   User? get user => _user;
@@ -49,9 +62,16 @@ class AuthService extends ChangeNotifier {
   bool get phoneEnabled => _state == AuthState.ready && _enablePhone;
 
   Future<void> _initialize() async {
+    try {
+      socialProfile = await mastodon.restore();
+    } catch (_) {
+      // The local planner remains available offline.
+    }
+    if (_disposed) return;
     final options = _options();
     if (options == null) {
       _state = AuthState.local;
+      notifyListeners();
       return;
     }
     try {
@@ -212,6 +232,12 @@ class AuthService extends ChangeNotifier {
   }
 
   Future<void> signOut() async {
+    if (socialProfile != null) {
+      await mastodon.signOut();
+      socialProfile = null;
+      if (!_disposed) notifyListeners();
+      if (user == null) return;
+    }
     final providers = user?.providerData
         .map((provider) => provider.providerId)
         .toSet();
@@ -232,6 +258,7 @@ class AuthService extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    mastodon.dispose();
     unawaited(_subscription?.cancel());
     super.dispose();
   }

@@ -46,7 +46,26 @@ class HabitsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(habit.title, style: theme.textTheme.titleLarge),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              habit.title,
+                              style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: strings.deleteHabit,
+                            onPressed: () => confirmRemoval(
+                              context,
+                              strings.deleteHabit,
+                              strings.deleteHabitPrompt(habit.title),
+                              () => planner.deleteHabit(habit.id),
+                            ),
+                            icon: const Icon(Icons.delete_outline),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 6),
                       Text(
                         strings.streak(habit.streak(today)),
