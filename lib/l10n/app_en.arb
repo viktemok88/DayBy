@@ -1,0 +1,177 @@
+{
+  "@@locale": "en",
+  "home": "Home",
+  "planner": "Planner",
+  "calendar": "Calendar",
+  "habits": "Habits",
+  "statistics": "Statistics",
+  "profile": "Profile",
+  "settings": "Settings",
+  "today": "Today",
+  "thisWeek": "This week",
+  "thisMonth": "This month",
+  "todayTasks": "Tasks for today",
+  "noTodayTasks": "You have no tasks due today.",
+  "newTask": "New task",
+  "addTask": "Add task",
+  "editTask": "Edit task",
+  "deleteTask": "Delete task",
+  "deleteTaskPrompt": "Delete “{title}”?",
+  "@deleteTaskPrompt": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskTitle": "Task name",
+  "newList": "New list",
+  "createList": "Create list",
+  "listName": "List name",
+  "lists": "My lists",
+  "noLists": "No lists yet",
+  "noListsHint": "Create a list for work, school, or home.",
+  "emptyList": "This list is empty.",
+  "list": "List",
+  "allLists": "All lists",
+  "taskCount": "{count} tasks",
+  "@taskCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitCount": "{count} habits",
+  "@habitCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progress": "Progress",
+  "doneOf": "{done} of {total} done",
+  "@doneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ratio": "{done} of {total}",
+  "@ratio": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "date": "Due date",
+  "noDate": "No date",
+  "chooseDate": "Pick a date",
+  "clearDate": "Clear date",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "noTasksOnDate": "No tasks for this day.",
+  "priority": "Priority",
+  "priorityLow": "Low",
+  "priorityNormal": "Normal",
+  "priorityHigh": "High",
+  "status": "Status",
+  "statusTodo": "To do",
+  "statusDoing": "In progress",
+  "statusDone": "Done",
+  "markDone": "Mark as done",
+  "markPending": "Mark as to do",
+  "create": "Create",
+  "add": "Add",
+  "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete",
+  "retry": "Try again",
+  "enterTitle": "Enter a name",
+  "loadFailed": "Could not load your DayBy data.",
+  "saveFailed": "Could not save the change. Try again.",
+  "newHabit": "New habit",
+  "habitName": "Habit name",
+  "noHabits": "No habits yet",
+  "noHabitsHint": "Add a daily habit to start tracking it.",
+  "checkIn": "Done today",
+  "undoCheckIn": "Undo today’s check-in",
+  "streak": "Current streak: {count} days",
+  "@streak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekActivity": "Completion by day",
+  "completedTasks": "Completed tasks",
+  "productivity": "Productivity",
+  "statsHint": "Based on tasks due in this period.",
+  "localData": "Your lists and habits are stored on this device.",
+  "theme": "Appearance",
+  "dark": "Dark",
+  "light": "Light",
+  "language": "Language",
+  "notifications": "Notifications",
+  "dailyReminder": "Daily reminder",
+  "dailyReminderBody": "Take a moment to check your tasks and habits.",
+  "reminderTime": "Reminder time",
+  "reminderWeb": "Reminders work while DayBy is open.",
+  "reminderAndroid": "DayBy sends a reminder around the selected time.",
+  "reminderUnavailable": "Allow notifications for DayBy in your browser or device settings.",
+  "reminderError": "Could not schedule the reminder.",
+  "guest": "Local mode",
+  "account": "Account",
+  "name": "Name",
+  "email": "Email",
+  "phone": "Phone number",
+  "password": "Password",
+  "login": "Sign in",
+  "register": "Create account",
+  "forgotPassword": "Forgot password?",
+  "resetPassword": "Reset password",
+  "sendReset": "Send reset link",
+  "resetSent": "If an account exists for this email, a reset link will arrive shortly.",
+  "useGoogle": "Continue with Google",
+  "useFacebook": "Continue with Facebook",
+  "usePhone": "Sign in by phone",
+  "sendCode": "Send code",
+  "confirmCode": "Verify code",
+  "smsCode": "SMS code",
+  "phoneFormat": "Use the international format, for example +996…",
+  "invalidCode": "Enter the six-digit code",
+  "invalidEmail": "Enter a valid email address",
+  "invalidPassword": "Use at least six characters",
+  "firebaseUnavailable": "Online sign-in is unavailable. You can use DayBy locally.",
+  "firebaseLoading": "Connecting to sign-in…",
+  "authFailed": "Sign-in failed. Try again.",
+  "invalidCredentials": "Check the email and password, then try again.",
+  "emailInUse": "This email is already in use.",
+  "weakPassword": "Choose a stronger password.",
+  "authNetwork": "Check your internet connection.",
+  "authProviderDisabled": "This sign-in method is unavailable.",
+  "authCodeExpired": "The code has expired. Request a new code.",
+  "authInvalidCode": "Check the code and try again.",
+  "authRateLimited": "Too many tries. Try again later.",
+  "authRecentLogin": "Sign out and sign in again to update this setting.",
+  "signOut": "Sign out",
+  "editProfile": "Edit name",
+  "linkedProviders": "Sign-in methods",
+  "changeNumber": "Change number",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "noEmail": "No email address",
+  "openSettings": "Open settings",
+  "profileNameSaveFailed": "Your account is ready. Save your name from the profile page."
+}
